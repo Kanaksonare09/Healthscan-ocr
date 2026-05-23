@@ -36,6 +36,13 @@ function ErrorBanner({ message }: { message: string }) {
     );
 }
 
+const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
+    <div className="flex flex-col gap-1.5">
+        <label className="text-[10px] font-black text-[#6B7280] uppercase tracking-[0.2em]">{label}</label>
+        {children}
+    </div>
+);
+
 export default function PatientProfilePage() {
     const { user, refreshUser } = useAuth();
 
@@ -128,13 +135,6 @@ export default function PatientProfilePage() {
     const getInitials = (name: string) =>
         name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
 
-    const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
-        <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] font-black text-[#6B7280] uppercase tracking-[0.2em]">{label}</label>
-            {children}
-        </div>
-    );
-
     const inputCls = "w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm font-medium text-[#2C3E3E] outline-none focus:border-[#4F6F6F] focus:ring-2 focus:ring-[#4F6F6F]/10 transition-all placeholder-[#94A3B8]";
 
     if (profileLoading) return (
@@ -173,6 +173,14 @@ export default function PatientProfilePage() {
                                 <div className="flex items-center justify-between px-3 py-2 bg-rose-50 rounded-xl">
                                     <span className="text-[10px] font-black text-rose-400 uppercase">Blood</span>
                                     <span className="text-sm font-black text-rose-600">{form.bloodGroup}</span>
+                                </div>
+                            )}
+                            {form.dateOfBirth && (
+                                <div className="flex items-center justify-between px-3 py-2 bg-blue-50 rounded-xl">
+                                    <span className="text-[10px] font-black text-blue-400 uppercase">Age</span>
+                                    <span className="text-sm font-black text-blue-600">
+                                        {new Date().getFullYear() - new Date(form.dateOfBirth).getFullYear()}
+                                    </span>
                                 </div>
                             )}
                             {form.gender && (

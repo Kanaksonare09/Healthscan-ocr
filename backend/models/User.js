@@ -11,6 +11,10 @@ const userSchema = new mongoose.Schema({
     avatarUrl: { type: String, default: '' },
     isActive: { type: Boolean, default: true },
     isVerified: { type: Boolean, default: false },
+    address: { type: String },
+    gender: { type: String },
+    dateOfBirth: { type: String },
+    bloodGroup: { type: String },
     doctorAccess: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
     affiliatedLabs: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
     lastLoginAt: { type: Date }

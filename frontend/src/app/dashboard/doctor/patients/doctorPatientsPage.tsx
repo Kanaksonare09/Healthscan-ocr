@@ -162,13 +162,7 @@ export default function DoctorPatientsPage() {
                       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4F6F6F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                       <span className="text-[13px] font-bold text-[#4F6F6F]">ID: #{selected.lvId || 'PN-992-04'}</span>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {['72 Years', 'O+ Blood', 'Stage II Hypertension'].map((tag, i) => (
-                        <span key={i} className="px-3 py-1 bg-[#F6F7F5] text-[#4F6F6F] rounded-lg text-[11px] font-semibold border border-[#E2E8F0]">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+
                   </div>
                 </div>
               </div>

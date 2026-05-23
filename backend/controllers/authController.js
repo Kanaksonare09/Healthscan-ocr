@@ -11,7 +11,8 @@ exports.signup = async (req, res) => {
         const { 
             name, email, password, role, 
             medicalLicenseNumber, hospitalName, specialization, 
-            labName, registrationNumber, address 
+            labName, registrationNumber, address,
+            age, gender
         } = req.body;
 
         // Check if user exists
@@ -48,7 +49,16 @@ exports.signup = async (req, res) => {
 
         // Establish the relational 1:1 profile
         if (role === 'patient') {
-            await PatientProfile.create({ userId: user._id });
+            let dateOfBirth = null;
+            if (age) {
+                const dobYear = new Date().getFullYear() - parseInt(age);
+                dateOfBirth = new Date(dobYear, 0, 1);
+            }
+            await PatientProfile.create({ 
+                userId: user._id,
+                dateOfBirth,
+                gender: gender ? gender.toLowerCase() : undefined
+            });
         } else if (role === 'pathology') {
             await PathologyProfile.create({ 
                 userId: user._id, 

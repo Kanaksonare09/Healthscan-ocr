@@ -258,7 +258,7 @@ PORT=5010 npm run dev
 Open **Terminal 3** and run:
 
 ```bash
-cd HealthScan/ocr_service
+cd Lbvault_backup/ocr_service
 
 # Create virtual environment (first time only)
 python3 -m venv venv

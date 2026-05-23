@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/AuthContext';
 import api from '@/services/api';
 import {
   ResponsiveContainer, AreaChart, Area, LineChart, Line,
-  XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell, Legend
+  XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell, Legend, LabelList
 } from 'recharts';
 
 const SEVERITY_CONFIG: Record<string, { bg: string; text: string; dot: string; label: string }> = {
@@ -153,17 +153,19 @@ export default function PatientAnalyticsPage() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
-              <XAxis dataKey="label" tick={{ fontSize: 12, fontWeight: 700, fill: '#94A3B8' }} axisLine={false} tickLine={false} />
-              <YAxis domain={[0, 100]} hide />
+              <XAxis dataKey="label" tick={{ fontSize: 12, fontWeight: 700, fill: '#94A3B8' }} axisLine={false} tickLine={false} padding={{ left: 30, right: 30 }} />
+              <YAxis domain={[0, 100]} tick={{ fontSize: 12, fontWeight: 700, fill: '#94A3B8' }} axisLine={false} tickLine={false} width={40} />
               <Tooltip
                 contentStyle={{ background: '#2C3E3E', border: 'none', borderRadius: 16, color: 'white', padding: '12px 16px' }}
                 itemStyle={{ color: 'white', fontWeight: 900 }}
                 labelStyle={{ color: '#8FB9A8', marginBottom: '4px', fontWeight: 700 }}
-                formatter={(val: any) => ['', 'Trend Point']}
+                formatter={(val: any, name: any, props: any) => [`${val}/100 (${props.payload.reportName})`, 'Health Score']}
               />
               <Area type="monotone" dataKey="score" stroke={categoryColor} strokeWidth={4}
                 fill="url(#trendGrad)" dot={{ r: 6, fill: categoryColor, strokeWidth: 0 }} 
-                activeDot={{ r: 8, fill: 'white', strokeWidth: 4, stroke: categoryColor }} />
+                activeDot={{ r: 8, fill: 'white', strokeWidth: 4, stroke: categoryColor }}>
+                <LabelList dataKey="score" position="top" offset={10} style={{ fill: categoryColor, fontSize: 14, fontWeight: 900 }} />
+              </Area>
             </AreaChart>
           </ResponsiveContainer>
         ) : (

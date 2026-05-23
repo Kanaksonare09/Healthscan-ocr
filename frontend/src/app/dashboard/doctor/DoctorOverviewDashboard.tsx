@@ -7,6 +7,22 @@ import api from '@/services/api';
 import { useAuth } from '@/lib/AuthContext';
 import VoiceSummaryButton from '@/components/patient/VoiceSummaryButton';
 
+function getReportBadge(report: any) {
+  if (report.doctorComment) return { label: 'Reviewed', cls: 'bg-emerald-50 text-emerald-600' };
+  
+  const hasCritical = Object.values(report.extractedData || {}).some(
+    (b: any) => typeof b === 'object' && b.severity === 'Critical'
+  );
+  if (hasCritical) return { label: 'Urgent Review', cls: 'bg-red-600 text-white animate-pulse shadow-sm' };
+
+  const hasAbnormal = Object.values(report.extractedData || {}).some(
+    (b: any) => typeof b === 'object' && b.isAbnormal
+  );
+  if (hasAbnormal) return { label: 'Action Required', cls: 'bg-orange-100 text-orange-700' };
+
+  return { label: 'Pending Review', cls: 'bg-amber-50 text-amber-600' };
+}
+
 export default function DoctorOverviewDashboard() {
   const { user } = useAuth();
   const router = useRouter();
@@ -65,7 +81,7 @@ export default function DoctorOverviewDashboard() {
         {[
           { label: 'Total Patients', val: stats.totalPatients, icon: '👥', color: 'bg-[#F6F7F5] text-[#4F6F6F]' },
           { label: 'Shared Reports', val: stats.totalReports, icon: '📄', color: 'bg-emerald-50 text-emerald-600' },
-          { label: 'Action Required', val: stats.urgentCases, icon: '🚨', color: 'bg-rose-50 text-rose-600' },
+          { label: 'Pending Review', val: stats.urgentCases, icon: '⏳', color: 'bg-amber-50 text-amber-600' },
         ].map((s, i) => (
           <div key={i} className="bg-white rounded-[40px] p-10 border border-[#E2E8F0] shadow-sm relative overflow-hidden group hover:shadow-xl transition-all">
             <div className="relative z-10 space-y-4">
@@ -122,11 +138,14 @@ export default function DoctorOverviewDashboard() {
                     </div>
                   </div>
                   <div className="flex items-center gap-4 shrink-0">
-                    <div className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest ${
-                      !r.doctorComment ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-600'
-                    }`}>
-                      {!r.doctorComment ? 'Urgent Review' : 'Reviewed'}
-                    </div>
+                    {(() => {
+                      const badge = getReportBadge(r);
+                      return (
+                        <div className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest ${badge.cls}`}>
+                          {badge.label}
+                        </div>
+                      );
+                    })()}
                     {/* QUICK VOICE ACCESS */}
                     <div onClick={(e) => e.stopPropagation()}>
                        <VoiceSummaryButton 

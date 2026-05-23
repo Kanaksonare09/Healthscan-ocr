@@ -418,51 +418,7 @@ export default function PatientDashboard() {
               )}
             </div>
 
-            {/* Data Verified Sources */}
-            <div className="bg-white rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.07)] border border-gray-100 p-5">
-              <h3 className="text-[13px] font-extrabold text-gray-800 uppercase tracking-wider mb-4">Data Verified Sources</h3>
-              <div className="space-y-3">
-                {/* Source 1 */}
-                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl hover:bg-[#F6F7F5] transition-all cursor-pointer group">
-                  <div className="w-9 h-9 bg-[#8FB9A8]/20 rounded-full flex items-center justify-center shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B4BC4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-semibold text-gray-800">Quest Diagnostics Hub</p>
-                    <p className="text-[10px] text-gray-400">
-                      Ref ID: {selectedReport?._id ? String(selectedReport._id).slice(-6).toUpperCase() : '3812-AQ'}
-                    </p>
-                  </div>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:text-[#4F6F6F] transition-colors"><polyline points="9 18 15 12 9 6"/></svg>
-                </div>
 
-                {/* Source 2 */}
-                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl hover:bg-[#8FB9A8]/10 transition-all cursor-pointer group">
-                  <div className="w-9 h-9 bg-[#8FB9A8]/20 rounded-full flex items-center justify-center shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F6F6F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-semibold text-gray-800">Sanctuary Wearable Node</p>
-                    <p className="text-[10px] text-gray-400">Real-time sync active</p>
-                  </div>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:text-[#4F6F6F] transition-colors"><polyline points="9 18 15 12 9 6"/></svg>
-                </div>
-
-                {/* Dynamic sources from pathology lab if available */}
-                {selectedReport?.pathologyId?.name && (
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl hover:bg-green-50 transition-all cursor-pointer group">
-                    <div className="w-9 h-9 bg-green-100 rounded-full flex items-center justify-center shrink-0">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H5m4 0h6m-6 0v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4m0 0h4"/></svg>
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[13px] font-semibold text-gray-800">{selectedReport.pathologyId.name}</p>
-                      <p className="text-[10px] text-gray-400">Verified Lab Partner</p>
-                    </div>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                  </div>
-                )}
-              </div>
-            </div>
 
             {/* Report Selector (if multiple reports) */}
             {reports.length > 1 && (

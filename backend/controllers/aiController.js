@@ -43,14 +43,47 @@ exports.askAI = async (req, res) => {
                         + '\n';
                 });
             }
+        } else if (req.user && (req.user.id || req.user._id)) {
+            const patientId = req.user.id || req.user._id;
+            const reports = await Report.find({ patientId }).sort({ uploadDate: -1 }).lean();
+            if (reports.length > 0) {
+                const reportIds = reports.map(r => r._id);
+                const [analyses, allBiomarkers] = await Promise.all([
+                    ReportAiAnalysis.find({ reportId: { $in: reportIds } }).lean(),
+                    ReportBiomarker.find({ reportId: { $in: reportIds } }).lean()
+                ]);
+
+                contextBlock += `PATIENT MEDICAL HISTORY (${reports.length} Reports):\n\n`;
+                reports.forEach(report => {
+                    contextBlock += `--- Report: ${report.reportName || 'Unknown'} (${report.testType || 'Unknown'}) ---\n`;
+                    const rAnalysis = analyses.find(a => a.reportId.toString() === report._id.toString());
+                    const rBiomarkers = allBiomarkers.filter(b => b.reportId.toString() === report._id.toString());
+
+                    if (rAnalysis?.summaryEn) {
+                        contextBlock += `Summary: ${rAnalysis.summaryEn}\n`;
+                    }
+                    
+                    const abnormalMarkers = rBiomarkers.filter(b => b.severity && b.severity !== 'Normal');
+                    if (abnormalMarkers.length > 0) {
+                        contextBlock += `Abnormal/Critical Markers:\n`;
+                        abnormalMarkers.forEach(b => {
+                            contextBlock += `- ${b.biomarkerName}: ${b.value} ${b.unit || ''} → ${b.severity}\n`;
+                        });
+                    }
+                    contextBlock += '\n';
+                });
+            } else {
+                contextBlock += "The patient has no uploaded medical reports yet.";
+            }
         }
 
         // --- Build conversation messages for Llama ---
         const systemPrompt = `You are LabVault AI, a helpful and empathetic medical assistant.
-You are answering a patient's questions about their medical report.
+You are answering a patient's questions about their medical history and reports.
 Always be warm, clear, and non-alarming. Use simple language — avoid jargon.
+Format your response using bullet points for readability and keep it extremely user-friendly.
 Never diagnose. Always recommend consulting a doctor for serious concerns.
-${contextBlock ? `\nPATIENT'S REPORT CONTEXT:\n${contextBlock}` : ''}
+${contextBlock ? `\nPATIENT'S CONTEXT DATA:\n${contextBlock}` : ''}
 Answer ONLY based on the context provided. If something is not in the context, say you don't have that information.`;
 
         const messages = [

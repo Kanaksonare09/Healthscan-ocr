@@ -17,6 +17,7 @@ interface User {
     mustChangePassword?: boolean;
     lvId?: string;
     profile?: any;
+    doctorAccess?: string[] | any[];
 }
 
 interface AuthContextType {

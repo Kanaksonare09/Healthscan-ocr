@@ -24,19 +24,30 @@ export default function PathologyAnalyticsPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const weeklyData = (data?.weeklyVolume || [120, 150, 180, 140, 200, 170, 190]).map((v, i) => ({
-    day: DAYS[i] || `Day ${i + 1}`,
-    reports: v,
-    avg: Math.round(v * 0.85),
-  }));
+  // Map backend volumeHistory to weeklyData format
+  const weeklyData = data?.volumeHistory && data.volumeHistory.length > 0 
+    ? data.volumeHistory.map((item: any) => {
+        // Extract day name from date string 'YYYY-MM-DD'
+        const date = new Date(item._id);
+        const dayStr = DAYS[date.getDay() === 0 ? 6 : date.getDay() - 1] || item._id;
+        return {
+          day: dayStr,
+          reports: item.count,
+          avg: Math.round(item.count * 0.85),
+        };
+      })
+    : [120, 150, 180, 140, 200, 170, 190].map((v, i) => ({ day: DAYS[i], reports: v, avg: Math.round(v * 0.85) }));
 
-  const testTypeData = (data?.testTypes || [
-    { name: 'CBC', count: 420 },
-    { name: 'Lipid Profile', count: 280 },
-    { name: 'Thyroid', count: 185 },
-    { name: 'Glucose', count: 310 },
-    { name: 'Urine', count: 95 },
-  ]);
+  // Map backend categoryDistribution to testTypeData
+  const testTypeData = data?.categoryDistribution && data.categoryDistribution.length > 0
+    ? data.categoryDistribution.map((c: any) => ({ name: c.name || 'General', count: c.value }))
+    : [
+        { name: 'CBC', count: 420 },
+        { name: 'Lipid Profile', count: 280 },
+        { name: 'Thyroid', count: 185 },
+        { name: 'Glucose', count: 310 },
+        { name: 'Urine', count: 95 },
+      ];
 
   const trendData = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((m, i) => ({
     month: m,
@@ -82,10 +93,10 @@ export default function PathologyAnalyticsPage() {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          { label: 'Total Reports', value: data?.totalReports ?? 1250, icon: '📄', change: '+12%', changeUp: true },
-          { label: 'Total Patients', value: data?.totalPatients ?? 450, icon: '👥', change: '+8%', changeUp: true },
-          { label: 'Patient Growth', value: `${data?.patientGrowthRate ?? 12.5}%`, icon: '📈', change: '+2.1%', changeUp: true },
-          { label: 'Efficiency Rate', value: `${data?.efficiencyRate ?? 94}%`, icon: '⚡', change: '-1%', changeUp: false },
+          { label: 'Total Reports', value: data?.totalReports ?? 1250, icon: '📄', change: data?.reportTrend ?? '+12%', changeUp: true },
+          { label: 'Total Patients', value: data?.totalPatients ?? 450, icon: '👥', change: data?.patientTrend ?? '+8%', changeUp: true },
+          { label: 'Uploaded Today', value: data?.uploadedToday ?? 45, icon: '📈', change: '+2.1%', changeUp: true },
+          { label: 'System Status', value: data?.systemStatus ?? 'Active', icon: '⚡', change: 'Online', changeUp: true },
         ].map(stat => (
           <div key={stat.label} className="bg-white p-6 rounded-3xl border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between mb-4">

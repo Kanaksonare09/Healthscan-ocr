@@ -80,9 +80,18 @@ exports.uploadReport = async (req, res) => {
                         const val = Number(b.value) || 0;
                         const raw = (b.severity || 'Normal').toLowerCase();
                         let severity = 'Normal';
-                        if (raw.includes('critical') || raw.includes('danger')) severity = 'Critical';
-                        else if (raw.includes('moderate') || raw.includes('elevated') || raw.includes('high') || raw.includes('low')) severity = 'Moderate';
+                        if (raw.includes('critical') || raw.includes('danger') || raw.includes('severe')) severity = 'Critical';
+                        else if (raw.includes('moderate') || raw.includes('elevated') || raw.includes('high') || raw.includes('low') || raw.includes('abnormal')) severity = 'Moderate';
                         else if (raw.includes('mild') || raw.includes('slight') || raw.includes('border')) severity = 'Mild';
+
+                        // Hard mathematical fallback in case AI hallucinates a 'Normal' severity
+                        const min = Number(b.min) || 0;
+                        const max = Number(b.max) || 0;
+                        if (severity === 'Normal' && min && max) {
+                            if (val < min || val > max) {
+                                severity = 'Moderate';
+                            }
+                        }
 
                         const lastResult = await ReportBiomarker.findOne({ 
                             patientId: patient._id, 

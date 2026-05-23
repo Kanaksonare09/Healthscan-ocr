@@ -74,8 +74,7 @@ body {
 
 .floating-label-group input:focus~label,
 .floating-label-group input:not(:placeholder-shown)~label,
-.floating-label-group select:focus~label,
-.floating-label-group select:not([value=""])~label {
+.floating-label-group select~label {
   top: 0.4rem;
   font-size: 0.75rem;
   color: var(--primary);

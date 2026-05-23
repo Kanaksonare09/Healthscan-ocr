@@ -84,7 +84,18 @@ exports.getAnalytics = async (req, res) => {
             const scoreWeights = { Normal: 100, Mild: 60, Moderate: 30, Critical: 0 };
             
             // Calculate a raw average but also check for the worst-case biomarker
-            const biomarkerScores = reportBiomarkers.map(b => scoreWeights[b.severity] || 100);
+            const biomarkerScores = reportBiomarkers.map(b => {
+                let sev = b.severity;
+                // Auto-correct if marked normal but mathematically out of bounds
+                if (sev === 'Normal' && b.referenceMin && b.referenceMax) {
+                    if (b.value < b.referenceMin || b.value > b.referenceMax) {
+                        sev = 'Moderate'; // Default fallback for out of range
+                    }
+                } else if (sev === 'Normal' && b.isAbnormal) {
+                    sev = 'Moderate';
+                }
+                return scoreWeights[sev] ?? 100;
+            });
             const rawAverage = biomarkerScores.reduce((a, b) => a + b, 0) / biomarkerScores.length;
             const minScore = Math.min(...biomarkerScores);
             

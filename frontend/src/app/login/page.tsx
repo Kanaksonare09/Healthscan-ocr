@@ -78,15 +78,7 @@ export default function LoginPage() {
                     </p>
                 </div>
 
-                {/* Abstract shape context placeholder */}
-                <div className="absolute top-0 right-0 w-full h-full opacity-40 mix-blend-overlay">
-                    <Image
-                        src="/illustration.png"
-                        alt="Medical Illustration"
-                        fill
-                        className="object-cover"
-                    />
-                </div>
+
             </div>
 
             {/* Right Section: Form */}

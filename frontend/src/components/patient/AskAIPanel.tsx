@@ -23,10 +23,14 @@ const QUICK_QUESTIONS = [
 ];
 
 export default function AskAIPanel({ reportId, reportName, onClose }: AskAIPanelProps) {
+    const isGlobal = !reportId;
+    
     const [messages, setMessages] = useState<Message[]>([
         {
             role: 'assistant',
-            content: `Hello! I'm your HealthScan AI assistant. I've reviewed **${reportName || 'your report'}** and I'm ready to answer any questions you have about your results. What would you like to know? 🩺`
+            content: isGlobal 
+                ? `Hello! I'm your HealthScan AI assistant. I've reviewed your **complete medical history** and I'm ready to answer any questions you have about your health trends and reports. What would you like to know? 🩺`
+                : `Hello! I'm your HealthScan AI assistant. I've reviewed **${reportName || 'your report'}** and I'm ready to answer any questions you have about your results. What would you like to know? 🩺`
         }
     ]);
     const [input, setInput] = useState('');
@@ -119,7 +123,7 @@ export default function AskAIPanel({ reportId, reportName, onClose }: AskAIPanel
                             </div>
 
                             {/* Bubble */}
-                            <div className={`max-w-[82%] px-4 py-3 rounded-2xl text-sm leading-relaxed font-medium ${
+                            <div className={`max-w-[82%] px-4 py-3 rounded-2xl text-sm leading-relaxed font-medium whitespace-pre-wrap ${
                                 msg.role === 'user'
                                     ? 'bg-[#4F6F6F] text-white rounded-tr-md'
                                     : 'bg-white border border-[#E2E8F0] text-[#2C3E3E] rounded-tl-md shadow-sm'
@@ -151,7 +155,12 @@ export default function AskAIPanel({ reportId, reportName, onClose }: AskAIPanel
                     <div className="px-4 py-3 bg-[#F8FAFC] border-t border-[#F1F5F9]">
                         <p className="text-[10px] font-black text-[#94A3B8] uppercase tracking-wider mb-2">Quick Questions</p>
                         <div className="flex gap-2 flex-wrap">
-                            {QUICK_QUESTIONS.map((q, i) => (
+                            {(isGlobal ? [
+                                'Are there any concerning trends across my reports?',
+                                'Which values are consistently outside normal range?',
+                                'Can you summarize my overall health status?',
+                                'What lifestyle changes should I prioritize?'
+                            ] : QUICK_QUESTIONS).map((q, i) => (
                                 <button key={i} onClick={() => sendMessage(q)}
                                     className="text-[11px] font-bold text-[#4F6F6F] bg-white border border-[#E2E8F0] px-3 py-1.5 rounded-full hover:bg-[#4F6F6F] hover:text-white hover:border-[#4F6F6F] transition-all">
                                     {q}

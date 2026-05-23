@@ -14,6 +14,7 @@ export interface User {
         bio?: string;
         avatar?: string;
     };
+    doctorAccess?: string[] | any[];
 }
 
 export interface Patient {
@@ -72,8 +73,14 @@ export interface ReportAiAnalysis {
 export interface AnalyticsData {
     totalReports: number;
     totalPatients: number;
-    patientGrowthRate: number;
-    efficiencyRate: number;
-    weeklyVolume: number[];
+    patientGrowthRate?: number;
+    efficiencyRate?: number;
+    weeklyVolume?: number[];
     testTypes?: { name: string; count: number }[];
+    reportTrend?: string;
+    patientTrend?: string;
+    uploadedToday?: number;
+    systemStatus?: string;
+    volumeHistory?: { _id: string; count: number }[];
+    categoryDistribution?: { name: string; value: number }[];
 }

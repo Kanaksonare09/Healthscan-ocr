@@ -91,12 +91,15 @@ export default function PatientsPage() {
                                     </td>
                                     <td className="px-8 py-5">
                                         <div className="flex gap-2 flex-wrap">
-                                            <span className="bg-[#F6F7F5] text-[#4F6F6F] px-2 py-0.5 rounded-lg text-[10px] font-black border border-[#E2E8F0]">
-                                                {patient.age || '?'} Yrs
-                                            </span>
-                                            <span className="bg-[#F6F7F5] text-[#4F6F6F] px-2 py-0.5 rounded-lg text-[10px] font-black border border-[#E2E8F0]">
-                                                {patient.gender || 'Unknown'}
-                                            </span>
+                                            {patient.gender ? (
+                                                <span className="bg-[#F6F7F5] text-[#4F6F6F] px-2 py-0.5 rounded-lg text-[10px] font-black border border-[#E2E8F0]">
+                                                    {patient.gender}
+                                                </span>
+                                            ) : (
+                                                <span className="bg-red-50 text-red-600 px-2 py-0.5 rounded-lg text-[10px] font-black border border-red-100">
+                                                    Gender N/A
+                                                </span>
+                                            )}
                                         </div>
                                     </td>
                                     <td className="px-8 py-5 text-right">

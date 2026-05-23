@@ -117,7 +117,7 @@ export default function PatientDashboardPage() {
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F6F6F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
                     </div>
                     <h3 className="text-[#6B7280] text-[10px] font-black uppercase tracking-[0.2em] mb-1">{t('sharedWithDoctors')}</h3>
-                    <p className="text-3xl font-black text-[#2C3E3E]">0</p>
+                    <p className="text-3xl font-black text-[#2C3E3E]">{user?.doctorAccess?.length || 0}</p>
                 </div>
 
                 <div className="bg-[#4F6F6F] p-6 rounded-3xl shadow-lg border border-[#4F6F6F] text-white">
@@ -130,7 +130,7 @@ export default function PatientDashboardPage() {
                     <h3 className="text-[#8FB9A8] text-[10px] font-black uppercase tracking-[0.2em] mb-1">{t('recentUploads')}</h3>
                     <p className="text-md font-bold leading-tight line-clamp-1">{latestReport ? latestReport.reportName : '---'}</p>
                     <p className="text-[#8FB9A8] text-[10px] font-black mt-2 uppercase">
-                        {latestReport?.uploadDate ? new Date(latestReport.uploadDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '---'}
+                        {(latestReport?.createdAt || latestReport?.reportDate) ? new Date(latestReport.createdAt || latestReport.reportDate || '').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '---'}
                     </p>
                 </div>
             </div>

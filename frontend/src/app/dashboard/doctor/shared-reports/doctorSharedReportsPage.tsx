@@ -5,12 +5,15 @@ import api from '@/services/api';
 import AudioPlayer from '@/components/ui/AudioPlayer';
 import VoiceSummaryButton from '@/components/patient/VoiceSummaryButton';
 
-const FILTER_TABS = ['All Reports', 'Hematology', 'Cardiology', 'Neurology', 'Urgent Review'];
+const FILTER_TABS = ['All Reports', 'Hematology', 'Cardiology', 'Neurology', 'Pending Review'];
 
 function getReportStatus(report: any): { label: string; pillClass: string } {
-  // Check if any biomarker has a critical or abnormal status
   const hasCritical = Object.values(report.extractedData || {}).some(
-    (b: any) => typeof b === 'object' && (b.severity === 'Critical' || b.isAbnormal)
+    (b: any) => typeof b === 'object' && b.severity === 'Critical'
+  );
+
+  const hasAbnormal = Object.values(report.extractedData || {}).some(
+    (b: any) => typeof b === 'object' && b.isAbnormal
   );
 
   if (report.doctorComment) {
@@ -24,6 +27,13 @@ function getReportStatus(report: any): { label: string; pillClass: string } {
     return {
       label: 'URGENT REVIEW',
       pillClass: 'bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-lg tracking-widest uppercase shadow-sm animate-pulse',
+    };
+  }
+
+  if (hasAbnormal) {
+    return {
+      label: 'ACTION REQUIRED',
+      pillClass: 'bg-orange-100 text-orange-700 border border-orange-200 text-[10px] font-bold px-3 py-1 rounded-lg tracking-widest uppercase shadow-sm',
     };
   }
 
@@ -123,7 +133,7 @@ export default function DoctorSharedReportsPage() {
 
   const filtered = reports.filter(r => {
     if (activeFilter === 'All Reports') return true;
-    if (activeFilter === 'Urgent Review') return !r.doctorComment;
+    if (activeFilter === 'Pending Review') return !r.doctorComment;
     return (r.testType || r.category || '').toLowerCase().includes(activeFilter.toLowerCase());
   });
 
