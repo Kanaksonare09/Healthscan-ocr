@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+*.log
+.git/
+test_*.js
+test_*.txt
+err.txt
+gemini_err.txt
+models_err.txt
+

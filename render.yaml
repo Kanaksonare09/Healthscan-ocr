@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: lbvault-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_AI_STUDIO_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: OCR_SERVICE_URL
+        # Set to your deployed OCR service URL, e.g. https://lbvault-ocr-service.onrender.com
+        sync: false
+
+  - type: web
+    name: lbvault-ocr-service
+    runtime: docker
+    rootDir: ocr_service
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    plan: free
+    envVars:
+      - key: GOOGLE_AI_STUDIO_API_KEY
+        sync: false

@@ -19,10 +19,18 @@ const pathologyRoutes = require('./routes/pathologyRoutes');
 const app = express();
 
 // Middleware
-app.use(cors());
+const allowedOrigins = process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(',').map((o) => o.trim())
+    : null;
+app.use(cors(allowedOrigins ? { origin: allowedOrigins, credentials: true } : {}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok', service: 'labvault-backend' });
+});
 
 // Connect to MongoDB
 connectDB();

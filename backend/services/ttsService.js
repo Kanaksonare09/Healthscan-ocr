@@ -74,9 +74,10 @@ exports.generateAndStoreAudio = async (text, language = 'en') => {
     } catch (gttsErr) {
         console.warn(`[TTS Service] Google TTS failed: ${gttsErr.message}. Trying Python TTS fallback...`);
 
-        // STRATEGY 2: Python OCR service TTS endpoint (local fallback)
+        // STRATEGY 2: Python OCR service TTS endpoint (fallback)
         try {
-            const response = await axios.post('http://127.0.0.1:5001/tts', {
+            const ocrBaseUrl = (process.env.OCR_SERVICE_URL || 'http://127.0.0.1:5001').replace(/\/$/, '');
+            const response = await axios.post(`${ocrBaseUrl}/tts`, {
                 text: cleanText,
                 language: langCode
             }, {

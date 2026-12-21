@@ -59,9 +59,10 @@ export default function VoiceReport({ reportId, summaryText }: VoiceReportProps)
             if (!audioPath) throw new Error('No audio URL returned from server.');
 
             // Build full URL (path starts with /uploads/audio/...)
+            const apiBase = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/$/, '');
             const fullUrl = audioPath.startsWith('http')
                 ? audioPath
-                : `http://localhost:5010${audioPath}`;
+                : `${apiBase}${audioPath}`;
 
             const audioResponse = await fetch(fullUrl);
             if (!audioResponse.ok) throw new Error(`Audio fetch failed: ${audioResponse.status}`);
