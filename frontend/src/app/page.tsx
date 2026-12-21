@@ -14,8 +14,8 @@ export default function LandingPage() {
         </div>
         <div className="hidden lg:flex space-x-10 text-[#4F6F6F] font-bold">
           <a href="#features" className="hover:text-[#8FB9A8] transition-colors">Platform</a>
-          <a href="#solutions" className="hover:text-[#8FB9A8] transition-colors">Solutions</a>
-          <a href="#about" className="hover:text-[#8FB9A8] transition-colors">Enterprise</a>
+          <a href="#stakeholders" className="hover:text-[#8FB9A8] transition-colors">Roles</a>
+          <a href="#features" className="hover:text-[#8FB9A8] transition-colors">Features</a>
         </div>
         <div className="flex items-center space-x-6">
           <Link href="/login" className="text-[#4F6F6F] font-bold hover:text-[#8FB9A8] transition-colors">
@@ -31,7 +31,7 @@ export default function LandingPage() {
       <section className="container mx-auto px-6 pt-16 pb-24 flex flex-col lg:flex-row items-center gap-16">
         <div className="lg:w-1/2 space-y-10 animate-in fade-in slide-in-from-left duration-1000">
           <div className="inline-block px-5 py-2 bg-[#4F6F6F]/10 border border-[#4F6F6F]/20 rounded-full text-[#4F6F6F] text-sm font-bold tracking-wide uppercase">
-            SECURE HEALTHCARE ECOSYSTEM
+            DIGITAL PATHOLOGY WORKFLOW
           </div>
           <h1 className="text-5xl lg:text-7xl font-black text-[#2C3E3E] leading-[1.1]">
             Secure Digital Pathology <br />
@@ -53,13 +53,13 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center space-x-5 pt-8">
             <div className="flex -space-x-3">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="w-12 h-12 rounded-2xl border-4 border-[#F6F7F5] bg-[#8FB9A8] shadow-md flex items-center justify-center text-[#2C3E3E] font-bold">
-                  {String.fromCharCode(64 + i)}
+              {['P', 'D', 'L'].map((label) => (
+                <div key={label} className="w-12 h-12 rounded-2xl border-4 border-[#F6F7F5] bg-[#8FB9A8] shadow-md flex items-center justify-center text-[#2C3E3E] font-bold">
+                  {label}
                 </div>
               ))}
             </div>
-            <p className="text-lg text-[#6B7280] font-bold tracking-tight">Trusted by 10k+ medical practitioners</p>
+            <p className="text-lg text-[#6B7280] font-bold tracking-tight">Built for patients, doctors, and pathology labs</p>
           </div>
         </div>
 
@@ -90,8 +90,8 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                title: 'Secure Report Storage',
-                desc: 'Military-grade encryption for all medical records. HIPAA-compliant cloud storage ensuring your data is always safe and accessible.',
+                title: 'Protected Report Access',
+                desc: 'JWT-based authentication and bcrypt password hashing help keep accounts and uploaded medical records separated by user role.',
                 icon: '🔒'
               },
               {
@@ -133,7 +133,7 @@ export default function LandingPage() {
       </section>
 
       {/* Ecosystem Section */}
-      <section className="bg-[#F6F7F5]/30 py-32">
+      <section id="stakeholders" className="bg-[#F6F7F5]/30 py-32">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <h2 className="text-4xl font-black text-[#2C3E3E] mb-6 tracking-tight">Built for Every Stakeholder</h2>
@@ -157,7 +157,7 @@ export default function LandingPage() {
                 title: 'Pathology Labs',
                 desc: 'Automate report distribution. Securely upload digital records, manage patient directories, and monitor laboratory throughput.',
                 color: 'bg-[#2C3E3E]',
-                label: 'LIMS Integration'
+                label: 'Lab Upload Portal'
               }
             ].map((item, idx) => (
               <div key={idx} className="p-10 rounded-3xl bg-white shadow-xl shadow-[#4F6F6F]/5 border border-[#E2E8F0] hover:border-[#4F6F6F]/30 transition-all duration-300 flex flex-col h-full">
@@ -199,11 +199,11 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center pt-12 border-t border-[#F1F5F9] gap-6">
-            <p className="text-[#6B7280] font-medium">&copy; 2026 HealthScan Digital Health. Licensed for clinical use.</p>
+            <p className="text-[#6B7280] font-medium">&copy; 2026 HealthScan. Portfolio demo project — not for clinical diagnosis.</p>
             <div className="flex space-x-8 text-[#6B7280] font-bold text-sm">
               <a href="#" className="hover:text-[#2C3E3E]">Privacy Policy</a>
               <a href="#" className="hover:text-[#2C3E3E]">Terms of Service</a>
-              <a href="#" className="hover:text-[#2C3E3E]">Compliance (HIPAA)</a>
+              <a href="#" className="hover:text-[#2C3E3E]">Demo Notice</a>
             </div>
           </div>
         </div>
